@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  Target,
-  BarChart3,
-  BookOpen,
-  Award,
-  TrendingUp,
-  Shield,
-  Zap,
-} from 'lucide-react';
+import SectionDivider from '@/components/SectionDivider';
 import { useScrollReveal } from '@/hooks/useScrollAnimations';
 
 export default function PaperTradingPage() {
@@ -16,17 +8,14 @@ export default function PaperTradingPage() {
 
   const features = [
     {
-      icon: <BookOpen className="w-10 h-10" />,
       title: "Learn Trading",
       description: "Practice buying and selling stocks without any financial risk"
     },
     {
-      icon: <BarChart3 className="w-10 h-10" />,
       title: "Test Strategies",
       description: "Experiment with different trading strategies and see what works"
     },
     {
-      icon: <Award className="w-10 h-10" />,
       title: "Build Confidence",
       description: "Gain experience and confidence before using real money"
     }
@@ -34,66 +23,59 @@ export default function PaperTradingPage() {
 
   const benefits = [
     {
-      icon: <Target className="w-8 h-8" />,
       title: "Risk-Free Learning",
       description: "Make mistakes and learn from them without losing real money. Perfect for beginners."
     },
     {
-      icon: <TrendingUp className="w-8 h-8" />,
       title: "Real Market Data",
-      description: "Practice with live market prices and conditions to get an authentic trading experience."
+      description: "Explore market conditions and test your approach with live market data."
     },
     {
-      icon: <Shield className="w-8 h-8" />,
-      title: "All Trading Tools",
-      description: "Access the same powerful tools and features available in real trading mode."
+      title: "Practice Tools",
+      description: "Use charts, virtual orders, and portfolio tracking to refine your approach."
     },
     {
-      icon: <Zap className="w-8 h-8" />,
-      title: "Instant Execution",
-      description: "Execute trades instantly and see immediate results in your virtual portfolio."
+      title: "Simulated Orders",
+      description: "Place simulated orders and see how trades affect your virtual portfolio."
     }
   ];
 
   return (
-    <div className="min-h-screen trading-background">
-      {/* Floating Particles */}
-      <div className="floating-particles">
-        <span /><span /><span /><span /><span /><span />
-      </div>
-
-      <section className="pt-48 pb-8">
+    <main className="min-h-screen trading-background">
+      <section className="pt-48 pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto text-center mb-8">
             <h1 className="text-5xl md:text-7xl font-bold gradient-shift leading-tight mb-6">
               Paper Trading
             </h1>
             <p className="text-xl md:text-2xl mb-8" style={{ color: 'var(--text-secondary)' }}>
-              Practice trading with $100,000 virtual money. Zero risk, real learning.
+              Practice with $100,000 in virtual money. Learn the markets and test your strategies without risking real funds.
             </p>
           </div>
 
-          <div data-stagger className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 max-w-4xl mx-auto">
+          <div data-stagger className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div data-animate="fade-up" className="card p-6 text-center hover:scale-105 transition-all duration-300">
               <div className="text-3xl font-bold mb-2 text-gradient">$100K</div>
-              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Starting Balance</div>
+              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Virtual Balance</div>
             </div>
             <div data-animate="fade-up" className="card p-6 text-center hover:scale-105 transition-all duration-300">
               <div className="text-3xl font-bold mb-2 text-gradient">Live</div>
-              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Market Prices</div>
+              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Market Data</div>
             </div>
             <div data-animate="fade-up" className="card p-6 text-center hover:scale-105 transition-all duration-300">
               <div className="text-3xl font-bold mb-2 text-gradient">$0</div>
-              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Real Money Risk</div>
+              <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Real Money Used</div>
             </div>
             <div data-animate="fade-up" className="card p-6 text-center hover:scale-105 transition-all duration-300">
-              <div className="text-3xl font-bold mb-2 text-gradient">Full</div>
+              <div className="text-3xl font-bold mb-2 text-gradient">Practice</div>
               <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Trading Tools</div>
             </div>
           </div>
 
+          <SectionDivider spaced />
+
           {/* What is Paper Trading */}
-          <div className="max-w-4xl mx-auto mb-16">
+          <div className="max-w-4xl mx-auto">
             <div data-animate="scale-in" className="card p-8">
               <h2 className="text-3xl font-bold mb-4 text-center text-gradient">What is Paper Trading?</h2>
               <p className="text-lg text-center mb-8" style={{ color: 'var(--text-secondary)' }}>
@@ -103,9 +85,6 @@ export default function PaperTradingPage() {
               <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {features.map((feature, index) => (
                   <div key={index} data-animate="fade-up" className="glass-morphism p-6 rounded-xl hover:scale-105 transition-all duration-300">
-                    <div className="mb-4" style={{ color: 'var(--text-accent)' }}>
-                      {feature.icon}
-                    </div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{feature.title}</h3>
                     <p style={{ color: 'var(--text-secondary)' }}>{feature.description}</p>
                   </div>
@@ -114,8 +93,10 @@ export default function PaperTradingPage() {
             </div>
           </div>
 
+          <SectionDivider spaced />
+
           {/* Benefits */}
-          <div className="max-w-6xl mx-auto mb-16">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 data-animate="fade-up" className="text-4xl font-bold text-gradient mb-4">Why Paper Trade?</h2>
               <p data-animate="fade-up" className="text-lg" style={{ color: 'var(--text-secondary)' }}>
@@ -127,9 +108,6 @@ export default function PaperTradingPage() {
               {benefits.map((benefit, index) => (
                 <div key={index} data-animate="fade-up" className="card hover:scale-105 transition-all duration-300">
                   <div className="card-body text-center p-6">
-                    <div className="flex justify-center mb-4" style={{ color: 'var(--text-accent)' }}>
-                      {benefit.icon}
-                    </div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
                       {benefit.title}
                     </h3>
@@ -142,12 +120,14 @@ export default function PaperTradingPage() {
             </div>
           </div>
 
+          <SectionDivider spaced />
+
           {/* How It Works */}
-          <div className="max-w-4xl mx-auto mb-16">
+          <div className="max-w-4xl mx-auto">
             <div data-animate="scale-in" className="card p-8">
-              <h2 className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>How Paper Trading Works</h2>
+              <h2 className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>How Paper Trading Will Work</h2>
               <p className="text-lg text-center mb-8" style={{ color: 'var(--text-secondary)' }}>
-                Start practicing in three simple steps
+                Three steps to practice, learn, and refine your strategy
               </p>
 
               <div className="space-y-6">
@@ -156,8 +136,8 @@ export default function PaperTradingPage() {
                     <span className="text-white font-bold">1</span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Get $100,000 Virtual Money</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Start with a virtual balance of $100,000 to practice trading without any risk.</p>
+                    <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Begin with a Virtual Balance</h3>
+                    <p style={{ color: 'var(--text-secondary)' }}>Start with $100,000 in virtual money to explore your trading ideas.</p>
                   </div>
                 </div>
 
@@ -166,8 +146,8 @@ export default function PaperTradingPage() {
                     <span className="text-white font-bold">2</span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Trade with Real Market Data</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Buy and sell stocks using live market prices. Experience real trading conditions.</p>
+                    <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Practice with Market Data</h3>
+                    <p style={{ color: 'var(--text-secondary)' }}>Place simulated stock orders using live market data.</p>
                   </div>
                 </div>
 
@@ -177,38 +157,15 @@ export default function PaperTradingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Track Your Performance</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Monitor your virtual portfolio, analyze your trades, and improve your strategy.</p>
+                    <p style={{ color: 'var(--text-secondary)' }}>Review your virtual trades, track your portfolio, and compare approaches.</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Call-to-action */}
-          <div className="text-center max-w-4xl mx-auto">
-            <div data-animate="scale-in" className="card p-8">
-              <h2 className="text-3xl font-bold mb-4 text-gradient">Ready to Start Paper Trading?</h2>
-              <p className="text-lg mb-8" style={{ color: 'var(--text-secondary)' }}>
-                Get $100,000 in virtual money to practice trading risk-free
-              </p>
-              <div className="flex flex-wrap justify-center gap-8">
-                <div className="flex items-center gap-2">
-                  <Shield className="w-6 h-6" style={{ color: 'var(--text-accent)' }} />
-                  <span style={{ color: 'var(--text-secondary)' }}>Zero Risk</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="w-6 h-6" style={{ color: 'var(--text-accent)' }} />
-                  <span style={{ color: 'var(--text-secondary)' }}>Live Market Data</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="w-6 h-6" style={{ color: 'var(--text-accent)' }} />
-                  <span style={{ color: 'var(--text-secondary)' }}>Full Features</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

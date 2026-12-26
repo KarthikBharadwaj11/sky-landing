@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import LandingNavbar from "@/components/LandingNavbar";
 import BackToTop from "@/components/BackToTop";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Sky - Trade Smarter with AI-Powered Insights",
-  description: "Your gateway to intelligent trading with AI-powered insights, real-time data, and a thriving community. Commission-free stock trading platform.",
+  title: "Sky - Trading Platform Coming Soon",
+  description: "Sky is coming soon. Discover AI-powered insights, copy trading, paper trading, and community learning.",
   keywords: ["trading", "stocks", "AI trading", "copy trading", "investment", "portfolio management"],
   openGraph: {
-    title: "Sky - Trade Smarter with AI-Powered Insights",
-    description: "Your gateway to intelligent trading with AI-powered insights, real-time data, and a thriving community.",
+    title: "Sky - Trading Platform Coming Soon",
+    description: "Sky is coming soon. Discover AI-powered insights, copy trading, paper trading, and community learning.",
     type: "website",
   },
 };
@@ -31,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

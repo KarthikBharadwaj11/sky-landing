@@ -1,15 +1,7 @@
 'use client';
 
-import {
-  Users,
-  TrendingUp,
-  Shield,
-  Target,
-  BarChart3,
-  Copy,
-  Brain,
-  Clock,
-} from 'lucide-react';
+import FeatureCard from '@/components/FeatureCard';
+import SectionDivider from '@/components/SectionDivider';
 import { useScrollReveal } from '@/hooks/useScrollAnimations';
 
 export default function CopyTradingPage() {
@@ -17,90 +9,71 @@ export default function CopyTradingPage() {
 
   const features = [
     {
-      icon: <Copy className="w-8 h-8" />,
       title: "Automatic Copying",
-      description: "Every trade your chosen expert makes is automatically replicated in your account proportionally."
+      description: "Copy a chosen trader's trades proportionally, based on your settings."
     },
     {
-      icon: <Shield className="w-8 h-8" />,
       title: "Risk Control",
-      description: "Set your own risk limits, stop-losses, and maximum allocation per trade for complete control."
+      description: "Manage your exposure with risk limits, stop-loss settings, and allocation controls."
     },
     {
-      icon: <Brain className="w-8 h-8" />,
-      title: "Learn While You Earn",
-      description: "See expert reasoning, analysis, and market insights to improve your own trading knowledge."
+      title: "Learn from Other Traders",
+      description: "Explore traders' reasoning, analysis, and market insights to support your learning."
     },
     {
-      icon: <Users className="w-8 h-8" />,
       title: "Social Trading",
-      description: "Connect with expert traders, ask questions, and join a community of successful investors."
+      description: "Connect with other traders, ask questions, and share approaches."
     },
     {
-      icon: <BarChart3 className="w-8 h-8" />,
       title: "Transparent Performance",
-      description: "View detailed performance metrics, trade history, and risk analysis for every expert."
+      description: "Review trading history, performance metrics, and risk information in one clear view."
     },
     {
-      icon: <Clock className="w-8 h-8" />,
-      title: "24/7 Trading",
-      description: "Your investments work around the clock, even while you sleep or focus on other priorities."
+      title: "Flexible Copy Settings",
+      description: "Pause copying and adjust your preferences as your needs change."
     }
   ];
 
   return (
-    <div className="min-h-screen trading-background">
-      {/* Floating Particles */}
-      <div className="floating-particles">
-        <span /><span /><span /><span /><span /><span />
-      </div>
-
+    <main className="min-h-screen trading-background">
       <section className="pt-48 pb-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto text-center mb-16">
+          <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-5xl md:text-7xl font-bold gradient-shift leading-tight mb-6">
               Copy Trading Made Simple
             </h1>
             <p className="text-xl md:text-2xl mb-8" style={{ color: 'var(--text-secondary)' }}>
-              Automatically copy trades from expert traders and earn while you learn.
+              Follow other traders, explore their strategies, and manage how you copy their trades.
             </p>
           </div>
 
 
+          <SectionDivider spaced />
+
           {/* Features */}
-          <div className="max-w-6xl mx-auto mb-16">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 data-animate="fade-up" className="text-4xl font-bold text-gradient mb-4">Why Copy Trading?</h2>
               <p data-animate="fade-up" className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-                Powerful features to help you succeed
+                Learn from other traders with flexible copying and risk controls.
               </p>
             </div>
 
             <div data-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {features.map((feature, index) => (
-                <div key={index} data-animate="fade-up" className="card hover:scale-105 transition-all duration-300">
-                  <div className="card-body text-center p-6">
-                    <div className="flex justify-center mb-4" style={{ color: 'var(--text-accent)' }}>
-                      {feature.icon}
-                    </div>
-                    <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-                      {feature.title}
-                    </h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
+                <FeatureCard key={index} title={feature.title} description={feature.description} />
               ))}
             </div>
           </div>
 
+          <SectionDivider spaced />
+
           {/* How It Works */}
-          <div className="max-w-4xl mx-auto mb-16">
+          <div className="max-w-4xl mx-auto">
             <div data-animate="scale-in" className="card p-8">
-              <h2 className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>How Copy Trading Works</h2>
+              <h2 className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>How Copy Trading Will Work</h2>
               <p className="text-lg text-center mb-8" style={{ color: 'var(--text-secondary)' }}>
-                Start copying expert traders in four simple steps
+                Four steps to find a trader and set up your copy preferences
               </p>
 
               <div className="space-y-6">
@@ -110,7 +83,7 @@ export default function CopyTradingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Browse Expert Traders</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Explore our marketplace of verified expert traders. View their performance history, win rates, and trading strategies.</p>
+                    <p style={{ color: 'var(--text-secondary)' }}>Explore trader profiles, trading history, and strategies.</p>
                   </div>
                 </div>
 
@@ -120,7 +93,7 @@ export default function CopyTradingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Select a Trader to Copy</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Choose an expert trader that matches your investment goals and risk tolerance.</p>
+                    <p style={{ color: 'var(--text-secondary)' }}>Choose a trader based on your goals and risk preferences.</p>
                   </div>
                 </div>
 
@@ -130,7 +103,7 @@ export default function CopyTradingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Set Your Parameters</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Decide how much to invest, choose between automatic or manual copying, and set your duration preferences.</p>
+                    <p style={{ color: 'var(--text-secondary)' }}>Set an allocation, choose a copying mode, and adjust your preferences.</p>
                   </div>
                 </div>
 
@@ -140,38 +113,40 @@ export default function CopyTradingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Start Copying</h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>Sit back and watch as trades are copied to your account. Monitor performance and adjust settings anytime.</p>
+                    <p style={{ color: 'var(--text-secondary)' }}>Monitor copied trades, review performance, and update your settings.</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
+          <SectionDivider spaced />
+
           {/* Copy Trading Modes */}
-          <div className="max-w-4xl mx-auto mb-16">
-            <h2 data-animate="fade-up" className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>Choose Your Copy Trading Mode</h2>
+          <div className="max-w-4xl mx-auto">
+            <h2 data-animate="fade-up" className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>Copy Trading Modes</h2>
             <p data-animate="fade-up" className="text-lg text-center mb-8" style={{ color: 'var(--text-secondary)' }}>
-              Two ways to copy trades - pick what works best for you
+              Two ways to manage how trades are copied.
             </p>
 
             <div data-stagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div data-animate="fade-up" className="card p-6">
                 <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>Automatic Copying</h3>
                 <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-                  Trades are executed instantly when your chosen expert makes a move. Completely hands-free.
+                  Copy a chosen trader&apos;s trades automatically, within your configured settings.
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
                     <span className="text-green-500 mt-1">✓</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>Instant trade execution</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>Automatic copying based on your settings</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-green-500 mt-1">✓</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>No manual intervention needed</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>No individual trade approval required</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-green-500 mt-1">✓</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>Set duration and forget</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>Controls to pause or adjust copying</span>
                   </li>
                 </ul>
               </div>
@@ -179,7 +154,7 @@ export default function CopyTradingPage() {
               <div data-animate="fade-up" className="card p-6">
                 <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>Manual Approval</h3>
                 <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-                  Review each trade before it's executed. You maintain full control over every decision.
+                  Review each proposed trade and choose whether to approve it.
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
@@ -199,31 +174,8 @@ export default function CopyTradingPage() {
             </div>
           </div>
 
-          {/* CTA */}
-          <div className="text-center max-w-4xl mx-auto">
-            <div data-animate="scale-in" className="card p-8">
-              <h2 className="text-3xl font-bold mb-4 text-gradient">Ready to Start Copy Trading?</h2>
-              <p className="text-lg mb-8" style={{ color: 'var(--text-secondary)' }}>
-                Join thousands of traders who are already earning with copy trading
-              </p>
-              <div className="flex flex-wrap justify-center gap-8">
-                <div className="flex items-center gap-2">
-                  <Shield className="w-6 h-6" style={{ color: 'var(--text-accent)' }} />
-                  <span style={{ color: 'var(--text-secondary)' }}>Verified Experts</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="w-6 h-6" style={{ color: 'var(--text-accent)' }} />
-                  <span style={{ color: 'var(--text-secondary)' }}>Transparent Returns</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Target className="w-6 h-6" style={{ color: 'var(--text-accent)' }} />
-                  <span style={{ color: 'var(--text-secondary)' }}>Risk Controls</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

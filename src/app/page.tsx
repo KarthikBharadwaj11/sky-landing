@@ -2,27 +2,11 @@
 
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
-import {
-  TrendingUp,
-  Shield,
-  Smartphone,
-  Users,
-  BarChart3,
-  Zap,
-  ChevronDown,
-  DollarSign,
-  Rocket,
-  Wallet,
-  LineChart,
-  GraduationCap,
-  Newspaper,
-  Copy,
-  ScrollText,
-} from 'lucide-react';
+import FeatureCard from '@/components/FeatureCard';
+import SectionDivider from '@/components/SectionDivider';
 import { useScrollReveal } from '@/hooks/useScrollAnimations';
 
 export default function LandingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [typedText, setTypedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const fullText = 'Coming Soon';
@@ -51,98 +35,53 @@ export default function LandingPage() {
     return () => clearTimeout(timeout);
   }, [typedText, isDeleting]);
 
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
   const features = [
     {
-      icon: <TrendingUp className="w-8 h-8" />,
       title: "Real-Time Market Data",
-      description: "Live stock prices, interactive charts, and comprehensive market indices at your fingertips"
+      description: "Live stock prices, interactive charts, and market indices in one place."
     },
     {
-      icon: <Zap className="w-8 h-8" />,
       title: "AI-Powered Trading Signals",
-      description: "A unified ecosystem for the modern trader: AI insights, live data, and shared expertise."
+      description: "Explore market data and potential opportunities with AI-assisted analysis."
     },
     {
-      icon: <Copy className="w-8 h-8" />,
       title: "Copy Trading",
-      description: "Mimic the experts. Master the markets by following the community's best."
+      description: "Follow traders, explore their strategies, and manage how you copy their trades."
     },
     {
-      icon: <BarChart3 className="w-8 h-8" />,
       title: "Portfolio Management",
-      description: "Track your performance with detailed analytics and risk management tools"
+      description: "Track your portfolio, review performance, and manage risk with detailed analytics."
     },
     {
-      icon: <Smartphone className="w-8 h-8" />,
       title: "Mobile Trading",
-      description: "Total market access, 24/7. Built for your phone, tablet, or desktop."
+      description: "A responsive trading experience for your phone, tablet, and desktop."
     },
     {
-      icon: <ScrollText className="w-8 h-8" />,
       title: "Paper Trading",
-      description: "Practice with $100,000 in virtual money using live market data. Build confidence and refine your strategy before going live."
+      description: "Practice with $100,000 in virtual money and live market data to test your strategies."
     },
     {
-      icon: <GraduationCap className="w-8 h-8" />,
       title: "Learn",
-      description: "From Investing 101 to advanced strategies — video lessons, articles, and guides to grow your knowledge at your own pace."
+      description: "Learn investing basics and trading strategies at your own pace with lessons, articles, and guides."
     },
     {
-      icon: <Newspaper className="w-8 h-8" />,
       title: "News & Sentiment",
-      description: "Stay ahead with real-time financial news and AI-driven market sentiment analysis — know the mood of the market before you trade."
+      description: "Add context to your market research with financial news and AI-assisted sentiment analysis."
     },
     {
-      icon: <DollarSign className="w-8 h-8" />,
-      title: "Zero Commission",
-      description: "No commissions. No hidden fees. Just total transparency."
-    }
-  ];
-
-  const faqs = [
-    {
-      question: "Is Sky really commission-free?",
-      answer: "Yes! We offer commission-free stock trading with no hidden fees. You only pay regulatory fees required by exchanges."
-    },
-    {
-      question: "How secure is my money and data?",
-      answer: "We use bank-level encryption and are SIPC insured up to $500,000. Your funds are held in segregated accounts for maximum security."
-    },
-    {
-      question: "What's the minimum deposit to start trading?",
-      answer: "There's no minimum deposit required. You can start trading with any amount, making Sky accessible to traders at all levels."
-    },
-    {
-      question: "How do AI trading signals work?",
-      answer: "Our AI analyzes market data, news sentiment, and historical patterns to generate trading recommendations with confidence scores."
-    },
-    {
-      question: "Can I copy other traders' strategies?",
-      answer: "Yes! Our social trading feature lets you follow successful traders and automatically copy their trades with customizable risk settings."
-    },
-    {
-      question: "Is there a mobile app?",
-      answer: "Our platform is fully responsive and works seamlessly on all devices. Native mobile apps are coming soon!"
+      title: "Commission-Free Trading",
+      description: "Commission-free stock trading with transparent pricing. Full fee details shared before launch."
     }
   ];
 
   return (
-    <div className="min-h-screen trading-background">
-      {/* Floating Particles */}
-      <div className="floating-particles">
-        <span /><span /><span /><span /><span /><span />
-      </div>
-
+    <main className="min-h-screen trading-background">
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="container mx-auto px-4 pt-36 pb-2">
+        <div className="container mx-auto px-4 pt-36 md:pt-48 pb-10 md:pb-12">
           <div className="max-w-6xl mx-auto text-center">
 
-            <p className={`text-5xl font-bold mb-10 text-gradient ${typedText === fullText && !isDeleting ? 'coming-soon-glow' : ''}`}>
+            <p className={`text-3xl md:text-5xl font-bold mb-6 text-gradient min-h-[1.6em] ${typedText === fullText && !isDeleting ? 'coming-soon-glow' : ''}`}>
               {typedText}<span className="typing-cursor">|</span>
             </p>
 
@@ -159,45 +98,37 @@ export default function LandingPage() {
               />
             </h1>
 
-            <p className="text-2xl md:text-3xl mb-6 leading-relaxed text-gradient">
-              Never trade alone. Leverage experts, real-time data and AI to stay ahead.
+            <p className="text-xl md:text-2xl mb-6 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Trading tools, AI-powered insights, and community learning in one place.
             </p>
 
           </div>
         </div>
       </section>
 
+      <SectionDivider />
+
       {/* Features Section */}
-      <section id="features" className="pt-4 pb-20">
+      <section id="features" className="pt-12 pb-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h2 data-animate="fade-up" className="text-5xl font-bold text-gradient mb-6">What's Launching on Sky</h2>
+              <h2 data-animate="fade-up" className="text-5xl font-bold text-gradient mb-6">What&apos;s Coming to Sky</h2>
               <p data-animate="fade-up" className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-                Here's a look at everything we're bringing to the platform
+                Tools to research the markets, practice strategies, and trade with insight.
               </p>
             </div>
 
             <div data-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {features.map((feature, index) => (
-                <div key={index} data-animate="fade-up" className="card hover:scale-105 transition-all duration-300">
-                  <div className="card-body text-center">
-                    <div className="flex justify-center mb-4" style={{ color: 'var(--text-accent)' }}>
-                      {feature.icon}
-                    </div>
-                    <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-                      {feature.title}
-                    </h3>
-                    <p style={{ color: 'var(--text-secondary)' }}>
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
+                <FeatureCard key={index} title={feature.title} description={feature.description} />
               ))}
             </div>
           </div>
         </div>
       </section>
+
+      <SectionDivider />
 
       {/* How It Works Section */}
       <section id="how-it-works" className="py-20">
@@ -206,51 +137,39 @@ export default function LandingPage() {
             <div data-animate="scale-in" className="card">
               <div className="card-body p-8">
                 <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>How Sky Works</h2>
+                  <h2 className="text-3xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>How Sky Will Work</h2>
                   <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-                    Start trading in three simple steps
+                    From setting up your account to exploring the markets
                   </p>
                 </div>
 
                 <div className="space-y-6">
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-                        <Rocket className="w-4 h-4 text-white" />
-                      </div>
-                    </div>
+                    <span className="shrink-0 pt-0.5 text-sm font-medium tabular-nums text-slate-400">01</span>
                     <div>
                       <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Claim Your Seat</h3>
                       <p style={{ color: 'var(--text-secondary)' }}>
-                        Create your account with our effortless registration process.
+                        Create your account and set up your trading profile.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-8 h-8 rounded-lg bg-purple-600 flex items-center justify-center">
-                        <Wallet className="w-4 h-4 text-white" />
-                      </div>
-                    </div>
+                    <span className="shrink-0 pt-0.5 text-sm font-medium tabular-nums text-slate-400">02</span>
                     <div>
                       <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Fund Your Future</h3>
                       <p style={{ color: 'var(--text-secondary)' }}>
-                        Deposit securely and start on your terms. No minimums, no barriers, just total flexibility.
+                        Choose your funding method and manage your trading balance.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-                        <LineChart className="w-4 h-4 text-white" />
-                      </div>
-                    </div>
+                    <span className="shrink-0 pt-0.5 text-sm font-medium tabular-nums text-slate-400">03</span>
                     <div>
                       <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Trade with Intelligence</h3>
                       <p style={{ color: 'var(--text-secondary)' }}>
-                        Harness the power of AI and a global community to master the markets.
+                        Explore the markets with trading tools, AI-powered insights, and a connected community.
                       </p>
                     </div>
                   </div>
@@ -261,6 +180,8 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <SectionDivider />
+
       {/* FAQ Section */}
       <section id="faq" className="py-20">
         <div className="container mx-auto px-4">
@@ -268,7 +189,7 @@ export default function LandingPage() {
             <div className="text-center mb-16">
               <h2 data-animate="fade-up" className="text-5xl font-bold text-gradient mb-6">Frequently Asked Questions</h2>
               <p data-animate="fade-up" className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-                Everything you need to know about trading with Sky
+                Product details and answers to common questions.
               </p>
             </div>
 
@@ -279,6 +200,8 @@ export default function LandingPage() {
         </div>
       </section>
 
+
+      <SectionDivider />
 
       {/* Market Minds */}
       <section className="py-10">
@@ -299,7 +222,7 @@ export default function LandingPage() {
                   <span className="text-2xl font-bold text-gradient">Sky</span>
                 </div>
                 <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-                  Empowering traders with intelligent tools, real-time data, and a supportive community.
+                  Trading tools, AI-powered insights, and community learning in one place.
                 </p>
                 <div className="text-sm" style={{ color: 'var(--text-muted)' }}>
                   © 2025 Sky Trading Platform. All rights reserved.
@@ -329,6 +252,6 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }

@@ -1,214 +1,75 @@
 'use client';
 
-import { useState } from 'react';
 import {
-  MessageCircle,
   Mail,
-  Phone,
-  Clock,
-  Search,
-  ChevronDown,
-  ChevronRight,
+  ArrowUpRight,
   Video,
   BookOpen,
   Users,
-  Shield,
-  Zap,
-  AlertCircle,
-  HelpCircle,
-  FileText
 } from 'lucide-react';
+import SectionDivider from '@/components/SectionDivider';
 import { useScrollReveal } from '@/hooks/useScrollAnimations';
 
 export default function SupportPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   useScrollReveal();
 
-  const supportOptions = [
-    {
-      icon: <MessageCircle className="w-8 h-8" />,
-      title: "Live Chat",
-      description: "Get instant help from our support team",
-      availability: "24/7 Available",
-      action: "Start Chat",
-      highlight: true
-    },
-    {
-      icon: <Mail className="w-8 h-8" />,
-      title: "Email Support",
-      description: "Send us a detailed message about your issue",
-      availability: "Response in 2-4 hours",
-      action: "Send Email"
-    },
-    {
-      icon: <Phone className="w-8 h-8" />,
-      title: "Phone Support",
-      description: "Speak directly with a support specialist",
-      availability: "Mon-Fri 9AM-6PM EST",
-      action: "Call Now"
-    },
-  ];
-
-  const categories = [
-    { id: 'all', name: 'All Topics', icon: <HelpCircle className="w-4 h-4" /> },
-    { id: 'account', name: 'Account & Security', icon: <Shield className="w-4 h-4" /> },
-    { id: 'trading', name: 'Trading', icon: <Zap className="w-4 h-4" /> },
-    { id: 'technical', name: 'Technical Issues', icon: <FileText className="w-4 h-4" /> },
-    { id: 'billing', name: 'Billing & Plans', icon: <Users className="w-4 h-4" /> }
-  ];
-
-  const faqs = [
-    {
-      category: 'account',
-      question: "How do I create a Sky trading account?",
-      answer: "Creating an account is simple! Click 'Get Started' on our homepage, provide your email, create a password, and verify your email address. You can start trading immediately after verification."
-    },
-    {
-      category: 'account',
-      question: "How do I enable two-factor authentication?",
-      answer: "Go to Settings > Security in your account dashboard. Click 'Enable 2FA' and follow the steps to link your authenticator app. We recommend Google Authenticator or Authy for maximum security."
-    },
-    {
-      category: 'trading',
-      question: "What are the trading fees on Sky?",
-      answer: "Sky offers commission-free stock trading! You only pay regulatory fees required by exchanges (typically $0.01-0.03 per trade). There are no hidden fees or monthly subscription costs."
-    },
-    {
-      category: 'trading',
-      question: "How does copy trading work?",
-      answer: "Copy trading lets you automatically replicate trades from successful traders. Choose a trader to follow, set your investment amount and risk parameters, and our system will copy their trades proportionally to your account."
-    },
-    {
-      category: 'trading',
-      question: "What is the minimum deposit to start trading?",
-      answer: "There's no minimum deposit required! You can start trading with any amount. However, we recommend starting with at least $100 to have meaningful trading opportunities."
-    },
-    {
-      category: 'technical',
-      question: "Why can't I log in to my account?",
-      answer: "Check that you're using the correct email and password. If you've forgotten your password, click 'Forgot Password' on the login page. If issues persist, clear your browser cache or try a different browser."
-    },
-    {
-      category: 'technical',
-      question: "The platform is running slowly. What should I do?",
-      answer: "Try refreshing the page, clearing your browser cache, or switching to a different browser. For optimal performance, we recommend using Chrome, Firefox, or Safari with a stable internet connection."
-    },
-    {
-      category: 'billing',
-      question: "Are there any subscription fees?",
-      answer: "No! Sky is completely free to use. We don't charge subscription fees, account maintenance fees, or hidden costs. You only pay regulatory fees on executed trades."
-    },
-    {
-      category: 'billing',
-      question: "How do I withdraw my funds?",
-      answer: "Go to your account dashboard, click 'Withdraw', choose your preferred method (bank transfer, debit card), enter the amount, and confirm. Withdrawals typically process within 1-3 business days."
-    }
-  ];
-
-  const filteredFaqs = selectedCategory === 'all'
-    ? faqs
-    : faqs.filter(faq => faq.category === selectedCategory);
-
-  const searchedFaqs = filteredFaqs.filter(faq =>
-    faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
   return (
-    <div className="min-h-screen trading-background">
-      {/* Floating Particles */}
-      <div className="floating-particles">
-        <span /><span /><span /><span /><span /><span />
-      </div>
-
+    <main className="min-h-screen trading-background">
       {/* Hero Section */}
       <section className="pt-48 pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-5xl md:text-7xl font-bold gradient-shift leading-tight mb-6">
-              We're Here to Help
+              We&apos;re Here to Help
             </h1>
 
-            <p className="text-xl md:text-2xl mb-8" style={{ color: 'var(--text-secondary)' }}>
-              Get support when you need it, how you need it. Our team is standing by to help you succeed.
+            <p className="text-xl md:text-2xl" style={{ color: 'var(--text-secondary)' }}>
+              Questions about Sky? Reach our support team by email.
             </p>
-
-            <div className="max-w-xl mx-auto">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5" style={{ color: 'var(--text-muted)' }} />
-                <input
-                  type="text"
-                  placeholder="Search for help articles..."
-                  className="w-full pl-12 py-4 text-lg rounded-xl border-2 bg-transparent"
-                  style={{
-                    borderColor: 'var(--glass-border-color)',
-                    color: 'var(--text-primary)'
-                  }}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Support Options */}
-      <section className="py-16">
+      <SectionDivider />
+
+      {/* Email Support */}
+      <section className="py-16" aria-labelledby="email-support-heading">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 data-animate="fade-up" className="text-4xl font-bold text-gradient mb-4">Get Instant Support</h2>
-              <p data-animate="fade-up" className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-                Choose the best way to reach our support team
-              </p>
-            </div>
-
-            <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              {supportOptions.map((option, index) => (
-                <div
-                  key={index}
-                  data-animate="fade-up"
-                  className={`card hover:scale-105 transition-all duration-300 cursor-pointer ${
-                    option.highlight ? 'border-2' : ''
-                  }`}
-                  style={option.highlight ? { borderColor: 'var(--primary-blue)' } : {}}
-                >
-                  <div className="card-body text-center p-6">
-                    <div className="flex justify-center mb-4" style={{ color: 'var(--text-accent)' }}>
-                      {option.icon}
-                    </div>
-                    <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-                      {option.title}
-                    </h3>
-                    <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-                      {option.description}
-                    </p>
-                    <div className="mb-4">
-                      <span className="glass-morphism px-3 py-1 rounded-full text-sm" style={{ color: 'var(--text-accent)' }}>
-                        {option.availability}
-                      </span>
-                    </div>
-                    <button
-                      className={`w-full py-3 rounded-lg font-semibold transition-all duration-300 ${
-                        option.highlight ? 'btn-primary' : 'btn-secondary'
-                      } hover:scale-105`}
-                    >
-                      {option.action}
-                    </button>
-                  </div>
+          <div data-animate="scale-in" className="support-email-panel max-w-4xl mx-auto">
+            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+              <div className="min-w-0">
+                <div className="support-email-icon mb-6" aria-hidden="true">
+                  <Mail className="w-6 h-6" />
                 </div>
-              ))}
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] mb-3" style={{ color: 'var(--text-accent)' }}>
+                  Email support
+                </p>
+                <h2 id="email-support-heading" className="text-3xl font-bold text-gradient mb-4">
+                  A direct line to our team
+                </h2>
+                <p className="max-w-md leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  Tell us what you need help with. Include a short description and any relevant details so we can help you faster.
+                </p>
+              </div>
+
+              <a href="mailto:support@skytrades.ai" className="support-email-link min-w-0">
+                <span className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                  Reach us at
+                </span>
+                <span className="block text-lg sm:text-xl font-semibold mt-2 break-words">
+                  support@skytrades.ai
+                </span>
+                <span className="flex items-center gap-2 mt-5 text-sm font-semibold" style={{ color: 'var(--text-accent)' }}>
+                  Send an email
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </a>
             </div>
           </div>
         </div>
       </section>
+
+      <SectionDivider />
 
       {/* FAQ Section */}
       <section className="py-16">
@@ -217,7 +78,7 @@ export default function SupportPage() {
             <div className="text-center mb-12">
               <h2 data-animate="fade-up" className="text-4xl font-bold text-gradient mb-4">Frequently Asked Questions</h2>
               <p data-animate="fade-up" className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-                Find quick answers to common questions
+                Product details and answers to common questions.
               </p>
             </div>
 
@@ -228,14 +89,16 @@ export default function SupportPage() {
         </div>
       </section>
 
+      <SectionDivider />
+
       {/* Resources Section */}
-      <section className="py-16 border-t" style={{ borderColor: 'var(--glass-border)' }}>
+      <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 data-animate="fade-up" className="text-4xl font-bold text-gradient mb-4">Additional Resources</h2>
               <p data-animate="fade-up" className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-                Explore more ways to get help and learn
+                More ways to learn about trading and connect with the community.
               </p>
             </div>
 
@@ -247,12 +110,9 @@ export default function SupportPage() {
                     Learning Center
                   </h3>
                   <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-                    Comprehensive guides and tutorials to master trading
+                    Guides and articles to help you learn about trading at your own pace.
                   </p>
-                  <button className="btn-secondary w-full flex items-center justify-center gap-2">
-                    Visit Learning Center
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  <span className="coming-soon-badge">Coming soon</span>
                 </div>
               </div>
 
@@ -263,12 +123,9 @@ export default function SupportPage() {
                     Community Forum
                   </h3>
                   <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-                    Connect with other traders and share experiences
+                    A space for traders to ask questions, share experiences, and learn together.
                   </p>
-                  <button className="btn-secondary w-full flex items-center justify-center gap-2">
-                    Join Community
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  <span className="coming-soon-badge">Coming soon</span>
                 </div>
               </div>
 
@@ -279,18 +136,15 @@ export default function SupportPage() {
                     Video Tutorials
                   </h3>
                   <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-                    Step-by-step video guides for all platform features
+                    Step-by-step walkthroughs of Sky and its features.
                   </p>
-                  <button className="btn-secondary w-full flex items-center justify-center gap-2">
-                    Watch Videos
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  <span className="coming-soon-badge">Coming soon</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

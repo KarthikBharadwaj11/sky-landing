@@ -24,6 +24,7 @@ export default function BackToTop() {
       onClick={scrollToTop}
       className={`back-to-top ${visible ? 'visible' : ''}`}
       aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
     >
       <ArrowUp className="w-5 h-5" />
       Back to top
