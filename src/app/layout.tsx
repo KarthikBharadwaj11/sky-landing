@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import styles from "./PagePolish.module.css";
 import LandingNavbar from "@/components/LandingNavbar";
 import BackToTop from "@/components/BackToTop";
+import SiteFooter from "@/components/SiteFooter";
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",
@@ -37,10 +39,11 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${styles.surface} antialiased`}
       >
         <LandingNavbar />
         {children}
+        <SiteFooter />
         <BackToTop />
       </body>
     </html>

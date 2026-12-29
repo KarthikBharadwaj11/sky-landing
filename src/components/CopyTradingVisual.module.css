@@ -1,0 +1,136 @@
+.concept {
+  --flow-accent: #5eead4;
+  --budget-copied: #a78bfa;
+  --budget-available: #64748b;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.concept > h3 { font-size: 18px; }
+
+.flow {
+  --copy-flow-start: scaleX(0);
+  --copy-flow-end: scaleX(1);
+  --copy-flow-origin: left center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 42px 0 48px;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  padding: 40px 12px 0;
+  text-align: center;
+}
+
+.point {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--flow-accent);
+  border-radius: 50%;
+  background: var(--flow-accent);
+}
+
+.stage:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #2b454f;
+}
+
+.connector {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--flow-accent);
+  transform-origin: var(--copy-flow-origin);
+}
+
+.label { display: block; color: var(--text-tertiary); font-size: 16px; font-weight: 500; line-height: 1.6; }
+.description { max-width: 280px; margin: 8px auto 0; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.ready .connector { animation: traceFirst 4.8s ease-in-out infinite both; animation-play-state: paused; }
+.ready .point { animation: sourcePoint 4.8s ease infinite both; animation-play-state: paused; }
+.stage:nth-child(2) .connector { animation-name: traceSecond; }
+.stage:nth-child(2) .point { animation-name: middlePoint; }
+.stage:nth-child(3) .point { animation-name: destinationPoint; }
+.ready.visible .connector, .ready.visible .point { animation-play-state: running; }
+
+@keyframes traceFirst {
+  0%, 4% { transform: var(--copy-flow-start); opacity: 1; }
+  22%, 80% { transform: var(--copy-flow-end); opacity: 1; }
+  94%, 100% { transform: var(--copy-flow-end); opacity: 0; }
+}
+
+@keyframes traceSecond {
+  0%, 26% { transform: var(--copy-flow-start); opacity: 1; }
+  44%, 80% { transform: var(--copy-flow-end); opacity: 1; }
+  94%, 100% { transform: var(--copy-flow-end); opacity: 0; }
+}
+
+@keyframes sourcePoint {
+  0%, 4%, 94%, 100% { background: #263248; border-color: #64728a; }
+  10%, 80% { background: var(--flow-accent); border-color: var(--flow-accent); }
+}
+
+@keyframes middlePoint {
+  0%, 22%, 94%, 100% { background: #263248; border-color: #64728a; }
+  28%, 80% { background: var(--flow-accent); border-color: var(--flow-accent); }
+}
+
+@keyframes destinationPoint {
+  0%, 44%, 94%, 100% { background: #263248; border-color: #64728a; }
+  50%, 80% { background: var(--flow-accent); border-color: var(--flow-accent); }
+}
+
+.allocation { max-width: 720px; margin-inline: auto; }
+.allocation h4 { margin-bottom: 7px; font-size: 16px; font-weight: 500; }
+.allocationHint { margin-bottom: 16px; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.track { display: flex; gap: 3px; height: 12px; }
+.track > span { display: block; border-radius: 3px; }
+.copied { flex: 2; background: var(--budget-copied); }
+.available { flex: 3; background: var(--budget-available); }
+.legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 13px; }
+.legend > span { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 12px; }
+.legend i { width: 7px; height: 7px; border-radius: 1px; }
+.copiedKey { background: var(--budget-copied); }
+.availableKey { background: var(--budget-available); }
+.concept > figcaption { margin-top: 26px; color: var(--text-muted); font-size: 11px; text-align: center; }
+
+@media (max-width: 479px) {
+  .flow {
+    --copy-flow-start: scaleY(0);
+    --copy-flow-end: scaleY(1);
+    --copy-flow-origin: center top;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 30px;
+  }
+  .stage { padding: 0 0 40px 34px; text-align: left; }
+  .stage:last-child { padding-bottom: 0; }
+  .label { font-size: 15px; }
+  .description { max-width: none; margin-inline: 0; font-size: 13px; }
+  .allocationHint { font-size: 13px; }
+  .point { top: 5px; left: 0; }
+  .stage:not(:last-child)::after, .connector { top: 11px; left: 6px; width: 2px; height: 100%; }
+  .legend { gap: 10px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept .connector { animation: none !important; transform: none !important; }
+  .concept .point { animation: none !important; background: var(--flow-accent) !important; border-color: var(--flow-accent) !important; }
+}

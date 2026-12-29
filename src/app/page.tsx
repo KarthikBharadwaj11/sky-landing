@@ -1,257 +1,106 @@
 'use client';
 
+import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
-import FeatureCard from '@/components/FeatureCard';
-import SectionDivider from '@/components/SectionDivider';
+import CopyTradingVisual from '@/components/CopyTradingVisual';
+import StepList from '@/components/StepList';
 import { useScrollReveal } from '@/hooks/useScrollAnimations';
 
+const features = [
+  { title: 'Real-Time Market Data', description: 'Live prices and charts for a clearer view of market activity.' },
+  { title: 'AI-Powered Trading Signals', description: 'Bring market data into focus with AI-assisted research.' },
+  { title: 'Portfolio Management', description: 'See how your positions and overall performance fit together.' },
+  { title: 'Mobile Trading', description: 'A layout that adapts to your phone, tablet, or desktop.' },
+  { title: 'Paper Trading', description: 'Try an idea with virtual funds before committing real money.' },
+  { title: 'Learn', description: 'Build understanding with lessons and guides for different experience levels.' },
+  { title: 'News & Sentiment', description: 'Read the news alongside the sentiment shaping market conversations.' },
+  { title: 'Commission-Free Trading', description: 'Stock trading without commissions. Full fee details shared before launch.' },
+];
+
+const copyTradingFeatures = [
+  { title: 'Discover traders', description: 'Find people whose trading approach matches your interests.' },
+  { title: 'Understand the reasoning', description: 'Look beyond a trade to the thinking behind it.' },
+  { title: 'Choose your involvement', description: 'Decide how much to allocate and how closely you want to follow.' },
+];
+
+const steps = [
+  { title: 'Create your profile', description: 'Complete your registration and account setup.' },
+  { title: 'Add funds', description: 'Review the available funding options and add to your balance.' },
+  { title: 'Choose your approach', description: 'Decide between independent trading, copying, or a practice session.' },
+];
+
 export default function LandingPage() {
-  const [typedText, setTypedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const fullText = 'Coming Soon';
   useScrollReveal();
 
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && typedText === fullText) {
-      timeout = setTimeout(() => setIsDeleting(true), 2500);
-      return () => clearTimeout(timeout);
-    }
-
-    if (isDeleting && typedText === '') {
-      timeout = setTimeout(() => setIsDeleting(false), 600);
-      return () => clearTimeout(timeout);
-    }
-
-    timeout = setTimeout(() => {
-      setTypedText(isDeleting
-        ? fullText.slice(0, typedText.length - 1)
-        : fullText.slice(0, typedText.length + 1)
-      );
-    }, isDeleting ? 80 : 180);
-
-    return () => clearTimeout(timeout);
-  }, [typedText, isDeleting]);
-
-  const features = [
-    {
-      title: "Real-Time Market Data",
-      description: "Live stock prices, interactive charts, and market indices in one place."
-    },
-    {
-      title: "AI-Powered Trading Signals",
-      description: "Explore market data and potential opportunities with AI-assisted analysis."
-    },
-    {
-      title: "Copy Trading",
-      description: "Follow traders, explore their strategies, and manage how you copy their trades."
-    },
-    {
-      title: "Portfolio Management",
-      description: "Track your portfolio, review performance, and manage risk with detailed analytics."
-    },
-    {
-      title: "Mobile Trading",
-      description: "A responsive trading experience for your phone, tablet, and desktop."
-    },
-    {
-      title: "Paper Trading",
-      description: "Practice with $100,000 in virtual money and live market data to test your strategies."
-    },
-    {
-      title: "Learn",
-      description: "Learn investing basics and trading strategies at your own pace with lessons, articles, and guides."
-    },
-    {
-      title: "News & Sentiment",
-      description: "Add context to your market research with financial news and AI-assisted sentiment analysis."
-    },
-    {
-      title: "Commission-Free Trading",
-      description: "Commission-free stock trading with transparent pricing. Full fee details shared before launch."
-    }
-  ];
-
   return (
-    <main className="min-h-screen trading-background">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="container mx-auto px-4 pt-36 md:pt-48 pb-10 md:pb-12">
-          <div className="max-w-6xl mx-auto text-center">
+    <main className="trading-background">
+      <section className="site-container home-hero">
+        <p className="launch-announcement">
+          <span className="sr-only">Launching soon</span>
+          <span className="launch-writing" aria-hidden="true">
+            <span className="launch-typed">Launching soon</span>
+            <span className="launch-cursor" />
+          </span>
+        </p>
+        <h1>
+          <span className="hero-title-line">Trade smarter.</span>
+          <span className="hero-brand-line">
+            <span>With</span>
+            <span className="hero-logo-frame">
+              <Image src="/logo.png" alt="Sky" width={532} height={346} className="hero-logo" priority unoptimized />
+            </span>
+          </span>
+        </h1>
+        <p className="hero-description">Copy trading, AI-powered insights, and community learning in one place.</p>
+        <Link href="/copy-trading" className="button-primary">Explore copy trading <span aria-hidden="true">↗</span></Link>
+      </section>
 
-            <p className={`text-3xl md:text-5xl font-bold mb-6 text-gradient min-h-[1.6em] ${typedText === fullText && !isDeleting ? 'coming-soon-glow' : ''}`}>
-              {typedText}<span className="typing-cursor">|</span>
-            </p>
+      <section className="site-container section-space copy-focus" aria-labelledby="copy-focus-heading">
+        <div data-animate="fade-up" className="section-heading">
+          <p className="eyebrow">Copy Trading</p>
+          <h2 id="copy-focus-heading">Learn from traders.<br />Choose your approach.</h2>
+          <p>Discover different ways to trade and decide how closely you want to follow them.</p>
+          <Link href="/copy-trading" className="text-link">See how copying works <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div data-stagger className="copy-focus-details">
+          {copyTradingFeatures.map((feature) => (
+            <article key={feature.title} data-animate="fade-up">
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </article>
+          ))}
+        </div>
+        <CopyTradingVisual />
+      </section>
 
-            <h1 className="text-6xl md:text-8xl font-bold gradient-shift leading-tight mb-8 flex items-center justify-center gap-3 flex-wrap">
-              Trade Smarter with
-              <Image
-                src="/logo.png"
-                alt="Sky Logo"
-                width={110}
-                height={44}
-                className="inline-block translate-y-2"
-                priority
-                unoptimized
-              />
-            </h1>
+      <section id="features" className="site-container section-space">
+        <div data-animate="fade-up" className="section-heading section-heading-split">
+          <div><p className="eyebrow">Across the platform</p><h2>Your trading toolkit</h2></div>
+          <p>Support for the research and practice behind each decision.</p>
+        </div>
 
-            <p className="text-xl md:text-2xl mb-6 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Trading tools, AI-powered insights, and community learning in one place.
-            </p>
-
-          </div>
+        <div data-stagger className="feature-summary-grid">
+          {features.map((feature) => (
+            <article key={feature.title} data-animate="fade-up" className="feature-summary">
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <SectionDivider />
-
-      {/* Features Section */}
-      <section id="features" className="pt-12 pb-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 data-animate="fade-up" className="text-5xl font-bold text-gradient mb-6">What&apos;s Coming to Sky</h2>
-              <p data-animate="fade-up" className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-                Tools to research the markets, practice strategies, and trade with insight.
-              </p>
-            </div>
-
-            <div data-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {features.map((feature, index) => (
-                <FeatureCard key={index} title={feature.title} description={feature.description} />
-              ))}
-            </div>
-          </div>
+      <section id="how-it-works" className="site-container section-space home-how">
+        <div data-animate="fade-up" className="section-heading">
+          <h2>How Sky Will Work</h2>
+          <p>From account setup to your first session.</p>
         </div>
+        <div data-animate="fade-up" className="card steps-panel"><StepList steps={steps} /></div>
       </section>
 
-      <SectionDivider />
-
-      {/* How It Works Section */}
-      <section id="how-it-works" className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div data-animate="scale-in" className="card">
-              <div className="card-body p-8">
-                <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>How Sky Will Work</h2>
-                  <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-                    From setting up your account to exploring the markets
-                  </p>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="flex gap-4">
-                    <span className="shrink-0 pt-0.5 text-sm font-medium tabular-nums text-slate-400">01</span>
-                    <div>
-                      <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Claim Your Seat</h3>
-                      <p style={{ color: 'var(--text-secondary)' }}>
-                        Create your account and set up your trading profile.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <span className="shrink-0 pt-0.5 text-sm font-medium tabular-nums text-slate-400">02</span>
-                    <div>
-                      <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Fund Your Future</h3>
-                      <p style={{ color: 'var(--text-secondary)' }}>
-                        Choose your funding method and manage your trading balance.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <span className="shrink-0 pt-0.5 text-sm font-medium tabular-nums text-slate-400">03</span>
-                    <div>
-                      <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Trade with Intelligence</h3>
-                      <p style={{ color: 'var(--text-secondary)' }}>
-                        Explore the markets with trading tools, AI-powered insights, and a connected community.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section className="site-container home-contact" data-animate="fade-up">
+        <div><h2>Talk to the Sky team</h2><p>Product questions, feedback, or a conversation about the platform.</p></div>
+        <Link href="/support" className="button-secondary">Contact us <span aria-hidden="true">↗</span></Link>
       </section>
-
-      <SectionDivider />
-
-      {/* FAQ Section */}
-      <section id="faq" className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 data-animate="fade-up" className="text-5xl font-bold text-gradient mb-6">Frequently Asked Questions</h2>
-              <p data-animate="fade-up" className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-                Product details and answers to common questions.
-              </p>
-            </div>
-
-            <div data-animate="scale-in" className="glass-morphism rounded-xl p-12 text-center">
-              <p className="text-2xl font-semibold text-gradient">FAQ coming at launch. Stay tuned.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <SectionDivider />
-
-      {/* Market Minds */}
-      <section className="py-10">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
-            Sky is powered by <span className="text-gradient">Market Minds LLC</span>
-          </p>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 border-t" style={{ borderColor: 'var(--glass-border)' }}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              <div className="col-span-1 md:col-span-2">
-                <div className="mb-4">
-                  <span className="text-2xl font-bold text-gradient">Sky</span>
-                </div>
-                <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-                  Trading tools, AI-powered insights, and community learning in one place.
-                </p>
-                <div className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                  © 2025 Sky Trading Platform. All rights reserved.
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-bold mb-4" style={{ color: 'var(--text-primary)' }}>Company</h4>
-                <ul className="space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  <li><a href="#about" className="hover:text-blue-400 transition-colors">About Us</a></li>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Careers</a></li>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Press</a></li>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Contact</a></li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-bold mb-4" style={{ color: 'var(--text-primary)' }}>Legal</h4>
-                <ul className="space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Terms of Service</a></li>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Privacy Policy</a></li>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Risk Disclosure</a></li>
-                  <li><a href="#" className="hover:text-blue-400 transition-colors">Regulatory</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

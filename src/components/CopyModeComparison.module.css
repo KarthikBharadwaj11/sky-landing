@@ -1,0 +1,107 @@
+.preview {
+  --accent: #5eead4;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 48px;
+  padding: 48px;
+  border: 1px solid var(--border-primary);
+  border-radius: 22px;
+  background: rgba(12, 19, 34, 0.72);
+}
+.preview[data-mode='manual'] { --accent: #b6a0f8; }
+.intro { min-width: 0; }
+.eyebrow { margin-bottom: 20px; color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; }
+.switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 300px; padding: 4px; margin-bottom: 30px; border: 1px solid var(--border-primary); border-radius: 10px; background: #090f1c; }
+.switchIndicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 6px; background: #1d2939; transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.preview[data-mode='manual'] .switchIndicator { transform: translateX(100%); }
+.switch button { position: relative; min-height: 38px; padding: 8px 16px; border-radius: 6px; color: var(--text-muted); font-size: 12px; transition: color 180ms ease; }
+.switch button[aria-pressed='true'] { color: var(--accent); }
+.switch button:hover { color: var(--text-primary); }
+.intro h3 { max-width: 330px; margin-bottom: 20px; font-size: clamp(26px, 3.1vw, 36px); line-height: 1.22; letter-spacing: -0.04em; }
+.explanation { max-width: 355px; min-height: 104px; font-size: 14px; line-height: 1.8; }
+.modeDetail { display: grid; gap: 6px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-primary); font-size: 12px; }
+.modeDetail dt { color: var(--text-muted); }
+.modeDetail dd { margin: 0; color: var(--text-tertiary); }
+.disclaimer { margin-top: 26px; color: var(--text-muted); font-size: 10px; }
+.stage { min-width: 0; padding: 22px 12px 0; }
+.ticketStack { position: relative; width: min(100%, 410px); margin-inline: auto; animation: cardArrive 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ticketStack::before, .ticketStack::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(172, 188, 216, 0.1); border-radius: 16px; background: #101827; pointer-events: none; }
+.ticketStack::before { transform: translateY(13px) rotate(-3deg) scale(0.96); }
+.ticketStack::after { transform: translateY(7px) rotate(2deg) scale(0.98); }
+.ticket { --status-color: #93c5fd; --status-background: rgba(147, 197, 253, 0.08); --status-border: rgba(147, 197, 253, 0.24); position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 460px; padding: 26px; border: 1px solid rgba(172, 188, 216, 0.23); border-radius: 16px; background: #101827; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18); transition: border-color 400ms ease; }
+.ticket > * { flex-shrink: 0; }
+.ticket[data-phase='review'] { --status-color: var(--warning); --status-background: rgba(251, 191, 36, 0.08); --status-border: rgba(251, 191, 36, 0.3); }
+.ticket[data-phase='copied'] { --status-color: var(--success); --status-background: rgba(74, 222, 128, 0.1); --status-border: rgba(74, 222, 128, 0.3); border-color: rgba(74, 222, 128, 0.5); }
+.ticket[data-phase='skipped'] { --status-color: var(--danger); --status-background: rgba(248, 113, 113, 0.1); --status-border: rgba(248, 113, 113, 0.3); border-color: rgba(248, 113, 113, 0.45); }
+.ticketHeader { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 24px; }
+.ticketHeader p { color: var(--text-tertiary); font-size: 11px; }
+.ticketHeader > span { color: var(--text-muted); font-size: 9px; white-space: nowrap; }
+.orderDetails { padding-bottom: 24px; }
+.orderDetails h4 { margin-bottom: 5px; font-size: 25px; letter-spacing: -0.035em; }
+.orderDetails > p { font-size: 12px; }
+.tradeDetails { display: grid; gap: 13px; margin-top: 24px; font-size: 11px; }
+.tradeDetails > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.tradeDetails dt { color: var(--text-muted); }
+.tradeDetails dd { margin: 0; color: var(--text-tertiary); text-align: right; }
+.status { display: flex; align-items: flex-start; gap: 12px; min-height: 93px; padding-top: 20px; border-top: 1px solid var(--border-primary); }
+.statusMark { display: flex; justify-content: center; align-items: center; flex-shrink: 0; width: 30px; height: 30px; border: 1px solid var(--status-border); border-radius: 50%; background: var(--status-background); color: var(--status-color); transition: color 250ms ease, background-color 250ms ease, border-color 250ms ease; }
+.statusMark svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.statusMark path { stroke-dasharray: 20; animation: drawCheck 450ms ease both; }
+.spinner { width: 12px; height: 12px; border: 1.5px solid var(--border-primary); border-top-color: var(--status-color); border-radius: 50%; animation: spin 900ms linear infinite; }
+.reviewMark { font-size: 13px; }
+.statusTitle { padding-top: 2px; color: var(--status-color); font-size: 12px; font-weight: 500; transition: color 250ms ease; }
+.statusDescription { max-width: 260px; margin-top: 5px; color: var(--text-muted); font-size: 11px; line-height: 1.6; }
+.ticket[data-phase='skipped'] .orderDetails { animation: orderDismiss 400ms ease both; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.actions button { min-height: 40px; padding: 9px 16px; border: 1px solid var(--border-primary); border-radius: 8px; font-size: 12px; transition: opacity 180ms ease, background-color 180ms ease; }
+.actions .approve { border-color: rgba(74, 222, 128, 0.4); background: var(--success); color: #111725; font-weight: 550; }
+.actions .skip { border-color: rgba(248, 113, 113, 0.3); color: var(--danger); background: rgba(248, 113, 113, 0.08); }
+.actions button:disabled { opacity: 0.35; cursor: default; }
+.actions button:not(:disabled):hover { opacity: 0.85; }
+.ticketFooter { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 17px; border-top: 1px solid var(--border-primary); }
+.ticketFooter > span { color: var(--text-muted); font-size: 9px; }
+.ticketFooter button { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; color: var(--text-tertiary); font-size: 10px; white-space: nowrap; }
+.ticketFooter button:hover { color: var(--accent); }
+.stageCaption { margin-top: 34px; color: var(--text-muted); font-size: 10px; text-align: center; }
+
+@keyframes cardArrive { from { opacity: 0; transform: translateY(18px) rotate(1.2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drawCheck { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+@keyframes orderDismiss { to { opacity: 0.45; transform: translateX(8px); } }
+
+@media (max-width: 1023px) {
+  .preview { gap: 24px; padding: 32px; }
+  .stage { padding-inline: 0; }
+  .ticket { padding: 22px; }
+}
+@media (max-width: 767px) {
+  .preview { grid-template-columns: 1fr; gap: 28px; }
+  .intro h3, .explanation { max-width: 480px; }
+  .explanation { min-height: 0; }
+  .modeDetail { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .modeDetail dd { text-align: right; }
+  .disclaimer { margin-top: 18px; }
+  .stage { padding: 12px 6px 0; }
+}
+@media (max-width: 479px) {
+  .preview { padding: 24px 18px; border-radius: 16px; }
+  .intro h3 { font-size: 28px; }
+  .switch { max-width: none; }
+  .ticket { min-height: 460px; padding: 20px 16px; }
+  .ticketHeader { gap: 8px; }
+  .ticketHeader p { font-size: 10px; }
+  .ticketHeader > span { font-size: 8px; }
+  .tradeDetails { font-size: 10px; }
+  .tradeDetails > div { gap: 10px; }
+  .ticketFooter { gap: 8px; }
+  .ticketFooter > span { font-size: 8px; }
+  .modeDetail { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview *, .preview *::before, .preview *::after { animation: none !important; transition: none !important; }
+  .spinner { border-color: var(--status-color); }
+}

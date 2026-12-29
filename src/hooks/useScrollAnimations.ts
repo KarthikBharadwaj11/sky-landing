@@ -26,9 +26,15 @@ export function useScrollReveal() {
     );
 
     const elements = document.querySelectorAll('[data-animate]');
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      elements.forEach((el) => el.classList.remove('reveal-ready'));
+    };
   }, []);
 }
 
