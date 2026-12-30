@@ -26,15 +26,16 @@ export default function AboutPage() {
         description="Meet the people behind Sky and the principles shaping the platform." />
       <SectionDivider />
 
-      <section className="site-container content-section split-section mission-section">
-        <div data-animate="fade-up">
-          <div className="section-heading"><h2>Our Mission</h2></div>
-          <p className="mission-statement">Make trading tools and education easier to understand and use, whatever your experience or account size.</p>
-        </div>
-        <aside data-animate="fade-up" className="card vision-panel" aria-labelledby="vision-heading">
-          <h3 id="vision-heading">Our Vision</h3>
-          <p>Help people take ownership of their financial decisions through clear information, useful tools, and shared knowledge.</p>
-        </aside>
+      <section className="site-container content-section mission-section">
+        <section data-animate="fade-up">
+          <h2>Our Mission</h2>
+          <p>At Sky, we believe that everyone should have access to professional-grade trading tools and education, regardless of their experience level or account size.</p>
+          <p>Our mission is to combine artificial intelligence, social learning, and intuitive design to help traders research, practice, and make informed decisions.</p>
+        </section>
+        <section data-animate="fade-up">
+          <h2>Our Vision</h2>
+          <p>Empower our users to master their financial future through a transparent, world-class ecosystem of intelligent trading tools.</p>
+        </section>
       </section>
 
       <SectionDivider />

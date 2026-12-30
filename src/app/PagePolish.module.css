@@ -23,13 +23,45 @@
 
 .surface :global(.practice-note) { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
 
-.surface :global(.mission-section) { align-items: center; }
+.surface :global(.mission-section) {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+}
 
-.surface :global(.mission-section .section-heading) { margin-bottom: 24px; }
+.surface :global(.mission-section > section + section) {
+  border-left: 1px solid var(--border-primary);
+  padding-left: clamp(32px, 5vw, 64px);
+}
 
-.surface :global(.mission-section .section-heading h2) { color: var(--text-muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.surface :global(.mission-section h2) {
+  margin-bottom: 18px;
+  color: var(--text-accent);
+  font-size: clamp(26px, 2.6vw, 32px);
+}
 
-.surface :global(.mission-statement) { max-width: 560px; color: var(--text-primary); font-size: clamp(24px, 3vw, 34px); line-height: 1.45; letter-spacing: -0.035em; }
+.surface :global(.mission-section p) {
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.surface :global(.mission-section p + p) {
+  margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+  .surface :global(.mission-section) {
+    grid-template-columns: 1fr;
+  }
+
+  .surface :global(.mission-section > section + section) {
+    border-left: 0;
+    border-top: 1px solid var(--border-primary);
+    padding: 32px 0 0;
+  }
+}
 
 .surface :global(.team-card-top) { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 38px; }
 
@@ -37,7 +69,13 @@
 
 .surface :global(.team-card h3) { margin-bottom: 7px; font-size: 21px; }
 
-.surface :global(.team-role) { padding-top: 5px; font-size: 11px; color: var(--text-muted); text-align: right; }
+.surface :global(.team-role) {
+  padding-top: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
 
 .surface :global(.team-email) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border-primary); color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; transition: color 160ms ease, border-color 160ms ease; }
 

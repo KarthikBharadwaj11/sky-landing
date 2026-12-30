@@ -168,9 +168,6 @@
 .paper-basics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 26px; border-top: 1px solid var(--border-primary); }
 .paper-basics h3 { margin-bottom: 10px; font-size: 16px; }
 .paper-basics p { font-size: 13px; }
-.vision-panel { padding: 34px; }
-.vision-panel h3 { margin-bottom: 18px; font-size: 27px; }
-.vision-panel p { font-size: 17px; line-height: 1.8; }
 .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .team-card { padding: 28px; }
 .team-monogram { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 32px; border: 1px solid var(--border-primary); border-radius: 12px; background: rgba(255, 255, 255, 0.025); color: var(--text-tertiary); font-size: 16px; }
